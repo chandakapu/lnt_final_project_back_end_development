@@ -1,7 +1,7 @@
 # PT Londo Bell - Web Product Inventory Application
 ## LnT Final Project (Back-End Development)
 
-This is the final back-end development project for **PT Londo Bell**, featuring a web-based product inventory and sales management application built with **Laravel 11**, **SQLite**, and **Tailwind CSS**.
+This is the final back-end development project for PT Londo Bell, featuring a web-based product inventory and sales management application built with Laravel 11, SQLite, and Tailwind CSS.
 
 The application operates with two distinct user roles:
 1. **Admin**: Manages categories and products (Full CRUD with image upload and validation).
@@ -9,9 +9,9 @@ The application operates with two distinct user roles:
 
 ---
 
-## 🚀 Key Features
+## Key Features
 
-### 🔐 1. Authentication & Role-Based Middleware
+### 1. Authentication & Role-Based Middleware
 - **User Self-Registration**: Public sign-up validation rules:
   - **Nama Lengkap**: Required, string, 3 to 40 characters.
   - **Email**: Required, valid email format, must use `@gmail.com` domain.
@@ -20,7 +20,7 @@ The application operates with two distinct user roles:
 - **Admin Accounts**: Admins cannot register publicly and must be pre-populated manually in the database (available via default DB Seeders).
 - **Access Control Middleware**: Standard users attempting to access admin dashboards/CRUD panels are automatically intercepted by middleware and redirected to the customer product catalog page with an error warning.
 
-### 📦 2. Admin Operations (CRUD)
+### 2. Admin Operations (CRUD)
 - **Category Management**: Categories represent classifications for the products in stock.
 - **Product Management**: Add, view, edit, and delete products, with:
   - **Nama Barang**: Required string, 5 to 80 characters.
@@ -29,25 +29,25 @@ The application operates with two distinct user roles:
   - **Foto Barang**: Image upload (accepted formats: `jpeg, png, jpg, gif, webp` up to 2MB).
 - **One-to-Many Relationship**: Every product belongs to a specific Category.
 
-### 🛒 3. User Catalog & Cart (Transaction Flow)
+### 3. User Catalog & Cart (Transaction Flow)
 - **Product Catalog**: Shows categories, product names, formatted prices (starting with `Rp.`), stock status, and product images.
 - **Add to Cart**: Users can add products to their active shopping cart, increment/decrement quantities, and delete items.
 - **Out-of-Stock Validation**:
-  - Prevent adding to cart if the item is out of stock. Shows warning: `"Barang sudah habis, silakan tunggu hingga barang di-restock ulang"`.
+  - Prevent adding to cart if the item is out of stock. Shows warning: "Barang sudah habis, silakan tunggu hingga barang di-restock ulang".
   - Prevent purchasing quantity greater than the available stock.
 
-### 📄 4. Invoicing & Checkout
+### 4. Invoicing & Checkout
 - **Checkout Details**: Users enter their shipping details:
   - **Alamat Pengiriman**: Required string, 10 to 100 characters.
   - **Kode Pos**: Required, exactly 5 digits.
-- **Subtotal & Total Calculations**: Calculates the subtotal for each item (Price × Quantity) and sums the final total.
+- **Subtotal & Total Calculations**: Calculates the subtotal for each item (Price * Quantity) and sums the final total.
 - **Automated Invoice Number**: Invoice numbers are auto-generated dynamically using the pattern: `INV-YYYYMMDD-XXXX` (where `XXXX` is a 4-digit sequential count for the day).
 - **Stock Decrementation**: Confirming the checkout automatically decreases product stocks.
 - **Print/Display Invoice**: A dedicated invoice screen is provided to review the order.
 
 ---
 
-## 🛠️ Technology Stack
+## Technology Stack
 - **Backend Framework**: Laravel 11.x (PHP 8.2+)
 - **Database Engine**: SQLite
 - **Frontend Utility**: Tailwind CSS (compiled via Vite)
@@ -55,7 +55,7 @@ The application operates with two distinct user roles:
 
 ---
 
-## 📁 Key File Map
+## Key File Map
 - **Routing**: `routes/web.php`
 - **Middleware**: `app/Http/Middleware/AdminMiddleware.php`
 - **Models**:
@@ -80,17 +80,17 @@ The application operates with two distinct user roles:
 
 ---
 
-## 📥 Setup & Installation
+## Setup & Installation
 
 Follow these steps to run the application locally on your machine.
 
-### 📋 Prerequisites
+### Prerequisites
 - **PHP** >= 8.2
 - **Composer** (PHP Package Manager)
 - **Node.js** & **NPM**
 - **SQLite3**
 
-### 💻 Step-by-Step Guide
+### Step-by-Step Guide
 
 1. **Navigate to the Backend Directory**
    ```bash
@@ -152,7 +152,7 @@ Follow these steps to run the application locally on your machine.
 
 ---
 
-## 🔑 Login Credentials
+## Login Credentials
 
 ### Admin Account (Pre-seeded)
 - **Email**: `admin@gmail.com`
@@ -163,7 +163,7 @@ Follow these steps to run the application locally on your machine.
 
 ---
 
-## 🧪 Running Tests
+## Running Tests
 To verify all configurations, routing, and controller rules against the default testing suites:
 ```bash
 php artisan test
